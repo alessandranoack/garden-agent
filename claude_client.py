@@ -41,9 +41,13 @@ Should I water my plants today? Give me a short, friendly recommendation for eac
 
     return message.content[0].text
 
-def get_watering_advice_and_update_dates(plants, today_temperature, today_precipitation):
+def get_watering_advice_and_update_dates(plants, today_temperature, today_precipitation, precipitation_history):
 
     plant_info = build_plant_info(plants)
+
+    history_info = ""
+    for date,precipitation in precipitation_history:
+            history_info += f"- {date}: {precipitation}mm\n"
 
     message = client.messages.create(
         model="claude-sonnet-4-6",
@@ -64,6 +68,9 @@ def get_watering_advice_and_update_dates(plants, today_temperature, today_precip
 
         My plants:
         {plant_info}
+
+        Precipitation history (last 30 days):
+        {history_info}
 
         Should I water my plants today?"""
             }

@@ -2,7 +2,8 @@
 
 import requests
 
-PAST_DAYS = 2
+PAST_DAYS = 30
+TODAY_INDEX = PAST_DAYS
 
 def get_coordinates_by_location_name(location_name):
     url = "https://geocoding-api.open-meteo.com/v1/search"
@@ -60,6 +61,15 @@ def get_weather(latitude, longitude):
 def get_weather_today(postcode):
     latitude, longitude = get_coordinates_by_postcode(postcode)
     weather = get_weather(latitude, longitude)
-    today_temperature = weather["daily"]["temperature_2m_max"][PAST_DAYS]
-    today_precipitation = weather["daily"]["precipitation_sum"][PAST_DAYS]
+    today_temperature = weather["daily"]["temperature_2m_max"][TODAY_INDEX]
+    today_precipitation = weather["daily"]["precipitation_sum"][TODAY_INDEX]
     return today_temperature, today_precipitation
+
+def get_precipitation_history(postcode):
+    latitude, longitude = get_coordinates_by_postcode(postcode)
+    weather = get_weather(latitude, longitude)
+    
+    dates = weather["daily"]["time"][:TODAY_INDEX]
+    precipitation = weather["daily"]["precipitation_sum"][:TODAY_INDEX]
+    
+    return list(zip(dates, precipitation))
