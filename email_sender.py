@@ -5,6 +5,7 @@ from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from dotenv import load_dotenv
 import os
+import markdown
 
 load_dotenv()
 
@@ -18,7 +19,8 @@ def send_watering_email(advice):
     message["To"] = receiver
     message["Subject"] = "🌱 Garden Watering Advice for Today"
 
-    message.attach(MIMEText(advice, "plain"))
+    html_advice = markdown.markdown(advice)
+    message.attach(MIMEText(html_advice, "html"))
 
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
         server.login(sender, password)

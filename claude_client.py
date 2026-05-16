@@ -56,7 +56,7 @@ def get_watering_advice_and_update_dates(plants, today_temperature, today_precip
         You must always respond with valid JSON in exactly this format:
         {
         "plants_to_water": ["plant name"],
-        "advice": "Your friendly watering advice here"
+        "advice": "Your friendly watering advice here. Use markdown formatting with headers, bold text, and emojis. Make it fun to read."
         }
         Do not include anything outside the JSON. No intro text, no markdown, just the JSON object.""",
         messages=[
