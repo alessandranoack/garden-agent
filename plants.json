@@ -1,0 +1,16 @@
+{
+    "location": "Zofingen, Aargau, Switzerland",
+    "postcode": "4663",
+    "plants": [
+        {
+            "name": "carrots",
+            "watering_frequency_days": 2,
+            "last_watered": "2026-05-14"
+        },
+        {
+            "name": "leaf salad",
+            "watering_frequency_days": 1,
+            "last_watered": "2026-05-14"
+        }
+    ]
+}
